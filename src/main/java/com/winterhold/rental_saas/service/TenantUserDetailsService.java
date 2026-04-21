@@ -46,5 +46,4 @@ public class TenantUserDetailsService implements UserDetailsService {
                 ))
                 .build();
     }
-
 }
