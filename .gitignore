@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Sensitive config
+application.properties
+application.yml
+.env
