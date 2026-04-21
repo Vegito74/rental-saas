@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: rental-saas
+  profiles:
+    active: @spring.profiles.active@
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+logging:
+  level:
+    root: INFO
+    web: INFO
+
+app:
+  jwt:
+    # Secret key tối thiểu 256-bit (32 ký tự) cho HS256
+    # Production: lưu trong environment variable, không hardcode
+    secret: "your-super-secret-key-at-least-256-bits-long-here"
+    access-token-expiry-ms: 900000        # 15 phút
+    refresh-token-expiry-days: 30         # 30 ngày
