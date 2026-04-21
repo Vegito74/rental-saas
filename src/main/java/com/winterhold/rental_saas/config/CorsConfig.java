@@ -9,6 +9,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+// Cho phép frontend gọi API — quan trọng với SPA (React/Vue)
+// ============================================================
 @Configuration
 public class CorsConfig {
     // Đọc từ application.yml — khác nhau giữa dev và production
