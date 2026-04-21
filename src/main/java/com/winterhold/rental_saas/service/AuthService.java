@@ -75,7 +75,7 @@ public class AuthService {
         userRepository.save(user);
 
         // 6. Generate tokens
-        String accessToken = jwtUtil.generateSystemAccessToken(
+        String accessToken = jwtUtil.generateTenantAccessToken(
                 user.getId(),
                 user.getTenant().getId(),
                 user.getRole().name()

@@ -71,13 +71,12 @@ public class JwtUtil {
      * Không có tenantId trong token vì system admin
      * không thuộc về tenant nào.
      */
-    public String generateSystemAccessToken(UUID systemUserId, UUID tenantId, String role) {
+    public String generateSystemAccessToken(UUID systemUserId, String role) {
         Instant now = Instant.now();
         Instant expiry = now.plusMillis(jwtProperties.getAccessTokenExpiryMs());
 
         return Jwts.builder()
                 .subject(systemUserId.toString())
-                .claim("tenantId", tenantId.toString())
                 .claim("role", role)
                 .claim("type", TokenType.SYSTEM.name())
                 .issuedAt(Date.from(now))
